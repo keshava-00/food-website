@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Your Cart</h2>
+        <p class="section-desc">Update quantities and checkout.</p>
+      </div>
+
+      {% if not items %}
+        <div class="empty">
+          <div class="empty-title">Cart is empty</div>
+          <a class="btn btn-primary" href="{{ url_for('site.menu') }}">Browse Menu</a>
+        </div>
+      {% else %}
+        <form method="post" action="{{ url_for('cart.cart_update') }}" class="cart-form">
+          <div class="cart-grid">
+            {% for it in items %}
+              <div class="cart-row">
+                <div>
+                  <div class="cart-name">{{ it["name"] }}</div>
+                  <div class="cart-meta">
+                    <span class="veg-pill {% if it['is_veg'] %}veg{% else %}nonveg{% endif %}">
+                      {% if it["is_veg"] %}Veg{% else %}Non-Veg{% endif %}
+                    </span>
+                    <span class="muted">₹{{ "%.2f"|format(it["price"]) }}</span>
+                  </div>
+                </div>
+
+                <div class="qty">
+                  <button type="button" class="qty-btn" data-action="minus" data-id="{{ it['food_id'] }}">-</button>
+                  <input class="qty-input" type="number" min="0" name="qty_{{ it['food_id'] }}" value="{{ it['quantity'] }}" />
+                  <button type="button" class="qty-btn" data-action="plus" data-id="{{ it['food_id'] }}">+</button>
+                </div>
+
+                <div class="cart-line">
+                  <div class="line-total">₹{{ "%.2f"|format(it["line_total"]) }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="cart-actions">
+            <div class="cart-total">
+              <div class="total-label">Total</div>
+              <div class="total-value">₹{{ "%.2f"|format(total) }}</div>
+            </div>
+            <div class="cart-buttons">
+              <button class="btn btn-secondary" type="submit">Update Cart</button>
+              <a class="btn btn-primary" href="{{ url_for('orders.checkout') }}">Checkout</a>
+            </div>
+          </div>
+        </form>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}
+

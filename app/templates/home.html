@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1 class="hero-title">BiteRush delivers deliciousness—fast.</h1>
+        <p class="hero-sub">
+          Veg and Non-Veg favorites, packed with flavor. Build your cart in seconds.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="{{ url_for('site.menu') }}">Explore Menu</a>
+          <a class="btn btn-ghost" href="{{ url_for('cart.cart_page') }}">View Cart</a>
+        </div>
+        <div class="hero-badges">
+          <div class="badge">Freshly prepared</div>
+          <div class="badge">Smart cart</div>
+          <div class="badge">Admin-managed menu</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="glow-card">
+          <div class="glow-top">Tonight's Picks</div>
+          <div class="glow-grid">
+            {% for f in featured %}
+              <div class="mini-card">
+                <div class="mini-name">{{ f["name"] }}</div>
+                <div class="mini-meta">
+                  <span class="veg-pill {% if f['is_veg'] %}veg{% else %}nonveg{% endif %}">
+                    {% if f["is_veg"] %}Veg{% else %}Non-Veg{% endif %}
+                  </span>
+                  <span class="mini-price">₹{{ "%.2f"|format(f["price"]) }}</span>
+                </div>
+                <div class="mini-photo-wrap">
+                  <img class="mini-photo" alt="{{ f['name'] }}" src="{{ url_for('static', filename='img/' ~ f['image']) }}" />
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Featured Foods</h2>
+        <p class="section-desc">Tap “Add” to quickly build your order.</p>
+      </div>
+
+      <div class="grid cards-grid">
+        {% for food in featured %}
+          <article class="card food-card">
+            <div class="food-card-top">
+              <div class="food-badge-row">
+                <span class="veg-pill {% if food['is_veg'] %}veg{% else %}nonveg{% endif %}">
+                  {% if food["is_veg"] %}Veg{% else %}Non-Veg{% endif %}
+                </span>
+                <span class="cat-pill">{{ food["category"] or "Special" }}</span>
+              </div>
+
+              <div class="food-photo-wrap">
+                <img
+                  class="food-photo"
+                  alt="{{ food['name'] }}"
+                  src="{{ url_for('static', filename='img/' + (food.image or ('veg-special.svg' if food['is_veg'] else 'nonveg-special.svg'))) }}"
+                />
+              </div>
+
+              <h3 class="card-title">{{ food["name"] }}</h3>
+              <p class="card-desc">{{ food["description"] }}</p>
+              <div class="card-bottom">
+                <div class="price">₹{{ "%.2f"|format(food["price"]) }}</div>
+                <form method="post" action="{{ url_for('cart.cart_add', food_id=food['id']) }}">
+                  <button class="btn btn-small" type="submit">Add to cart</button>
+                </form>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

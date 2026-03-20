@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Checkout</h2>
+        <p class="section-desc">Delivery details and confirmation.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3 class="info-title">Your Details</h3>
+          <p class="info-text">
+            <strong>Name:</strong> {{ user["name"] }}
+            <br />
+            <strong>Email:</strong> {{ user["email"] }}
+            <br />
+            <strong>Phone:</strong> {{ user["phone"] or "-" }}
+          </p>
+
+          <form method="post" action="{{ url_for('cart.checkout') }}" class="form">
+            <label class="label">Delivery Address</label>
+            <textarea
+              class="input"
+              name="delivery_address"
+              placeholder="House/Street, Area, City"
+              rows="4"
+              required
+            ></textarea>
+
+            <button class="btn btn-primary btn-block" type="submit">Place Order</button>
+          </form>
+        </div>
+
+        <div class="info-card glow-border">
+          <h3 class="info-title">Order Summary</h3>
+          {% if not items %}
+            <p class="info-text">Your cart is empty.</p>
+          {% else %}
+            <div class="summary-list">
+              {% for it in items %}
+                <div class="summary-row">
+                  <div>{{ it["name"] }} (x{{ it["quantity"] }})</div>
+                  <div>₹{{ "%.2f"|format(it["line_total"]) }}</div>
+                </div>
+              {% endfor %}
+            </div>
+            <div class="summary-total">
+              <div>Total</div>
+              <div class="summary-total-value">₹{{ "%.2f"|format(total) }}</div>
+            </div>
+          {% endif %}
+          <a class="btn btn-ghost btn-block" href="{{ url_for('cart.cart_page') }}">Back to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

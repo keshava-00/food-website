@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#b7ff2a" stop-opacity="0.72"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="384" height="384" rx="64" fill="url(#g)" opacity="0.16"/>
+  <path d="M120 320c60-90 112-120 136-120s76 30 136 120c-36 58-94 98-136 98s-100-40-136-98Z" fill="#eaf0ff" opacity="0.78"/>
+  <path d="M164 300c18-24 34-36 52-36 10 0 18 4 26 12-6 30-26 52-52 64-12-10-20-24-26-40Z" fill="url(#g)" opacity="0.85"/>
+  <path d="M348 300c-18-24-34-36-52-36-10 0-18 4-26 12 6 30 26 52 52 64 12-10 20-24 26-40Z" fill="url(#g)" opacity="0.85"/>
+  <text x="256" y="390" text-anchor="middle" font-size="30" font-family="Poppins, Arial" font-weight="800" fill="#ffd84a" opacity="0.95">VEG NOODLES</text>
+</svg>
+

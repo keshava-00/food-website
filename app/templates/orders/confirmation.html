@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Order Confirmed</h2>
+        <p class="section-desc">Thank you! Your food is on the way.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3 class="info-title">Order Details</h3>
+          <p class="info-text">
+            <strong>Order ID:</strong> #{{ order["id"] }}
+            <br />
+            <strong>Status:</strong> {{ order["status"] }}
+            <br />
+            <strong>Total:</strong> ₹{{ "%.2f"|format(order["total_amount"]) }}
+            <br />
+            <strong>Delivery Address:</strong>
+            <br />
+            <span class="muted">{{ order["delivery_address"] }}</span>
+          </p>
+        </div>
+
+        <div class="info-card glow-border">
+          <h3 class="info-title">Items</h3>
+          <div class="summary-list">
+            {% for it in items %}
+              <div class="summary-row">
+                <div>
+                  {{ it["food_name_snapshot"] }} (x{{ it["quantity"] }})
+                </div>
+                <div>₹{{ "%.2f"|format(it["line_total"]) }}</div>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="confirm-actions">
+            <a class="btn btn-ghost btn-block" href="{{ url_for('site.menu') }}">Order More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

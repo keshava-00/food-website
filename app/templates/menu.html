@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section section-tight">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Menu</h2>
+        <p class="section-desc">Pick Veg or Non-Veg. Add items to cart instantly.</p>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <a class="chip {% if filter_type=='all' %}chip-active{% endif %}" href="{{ url_for('site.menu', type='all', category=selected_category) }}">All</a>
+          <a class="chip {% if filter_type=='veg' %}chip-active{% endif %}" href="{{ url_for('site.menu', type='veg', category=selected_category) }}">Veg</a>
+          <a class="chip {% if filter_type=='nonveg' %}chip-active{% endif %}" href="{{ url_for('site.menu', type='nonveg', category=selected_category) }}">Non-Veg</a>
+        </div>
+
+        <form method="get" class="filter-form" action="{{ url_for('site.menu') }}">
+          <input type="hidden" name="type" value="{{ filter_type }}" />
+          <input type="hidden" name="q" value="{{ q }}" />
+          <label class="filter-label">Category</label>
+          <select name="category" class="select" onchange="this.form.submit()">
+            <option value="">All Categories</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {% if selected_category==c %}selected{% endif %}>{{ c }}</option>
+            {% endfor %}
+          </select>
+          <noscript>
+            <button class="btn btn-small" type="submit">Apply</button>
+          </noscript>
+        </form>
+      </div>
+
+      <div class="searchbar">
+        <form method="get" action="{{ url_for('site.menu') }}" class="search-form">
+          <input type="hidden" name="type" value="{{ filter_type }}" />
+          <input type="hidden" name="category" value="{{ selected_category or '' }}" />
+          <input
+            class="search-input"
+            type="search"
+            name="q"
+            placeholder="Search foods (e.g., biryani, paneer, noodles)..."
+            value="{{ q }}"
+          />
+          <button class="btn btn-small btn-primary" type="submit">Search</button>
+        </form>
+        <div class="search-meta">
+          Showing <strong>{{ foods|length }}</strong> result(s)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid cards-grid">
+        {% for food in foods %}
+          <article class="card food-card">
+            <div class="food-card-top">
+              <div class="food-badge-row">
+                <span class="veg-pill {% if food['is_veg'] %}veg{% else %}nonveg{% endif %}">
+                  {% if food["is_veg"] %}Veg{% else %}Non-Veg{% endif %}
+                </span>
+                <span class="cat-pill">{{ food["category"] or "Special" }}</span>
+              </div>
+              <div class="food-photo-wrap">
+                <img
+                  class="food-photo"
+                  alt="{{ food['name'] }}"
+                  src="{{ url_for('static', filename='img/' + (food.image or ('veg-special.svg' if food['is_veg'] else 'nonveg-special.svg'))) }}"
+                />
+              </div>
+
+              <h3 class="card-title">{{ food["name"] }}</h3>
+              <p class="card-desc">{{ food["description"] }}</p>
+              <div class="card-bottom">
+                <div class="price">₹{{ "%.2f"|format(food["price"]) }}</div>
+                <form method="post" action="{{ url_for('cart.cart_add', food_id=food['id']) }}">
+                  <button class="btn btn-small" type="submit">Add to cart</button>
+                </form>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
+

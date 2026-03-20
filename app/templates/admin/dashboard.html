@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Admin Dashboard</h2>
+        <p class="section-desc">Add/Edit/Delete food items stored in SQLite.</p>
+      </div>
+
+      <div class="admin-actions">
+        <a class="btn btn-primary" href="{{ url_for('admin.food_new') }}">Add New Food</a>
+      </div>
+
+      {% include "admin/foods_list.html" %}
+    </div>
+  </section>
+{% endblock %}
+

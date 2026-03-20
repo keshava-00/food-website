@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="section">
+    <div class="container">
+      <div class="auth-wrap">
+        <div class="auth-card">
+          <h2 class="auth-title">Admin Login</h2>
+          <form method="post" class="form">
+            <label class="label">Admin Email</label>
+            <input class="input" type="email" name="email" placeholder="admin@biterush.com" required />
+
+            <label class="label">Password</label>
+            <input class="input" type="password" name="password" placeholder="Your admin password" required />
+
+            <button class="btn btn-primary btn-block" type="submit">Login</button>
+          </form>
+
+          <p class="auth-foot">
+            Want the user site? <a class="link" href="{{ url_for('site.menu') }}">Go to Menu</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
